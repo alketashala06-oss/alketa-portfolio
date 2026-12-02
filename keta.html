@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Alketa Shala | Terminal Portfolio</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #080d12;
+    color: #d7e3e8;
+    font-family: "Courier New", monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.terminal {
+    width: 100%;
+    max-width: 850px;
+    background: #101820;
+    border: 1px solid #263640;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 0 35px rgba(0, 255, 170, 0.08);
+}
+
+/* Terminal header */
+
+.terminal-header {
+    background: #17232c;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #263640;
+}
+
+.dots {
+    display: flex;
+    gap: 7px;
+}
+
+.dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+}
+
+.red {
+    background: #ff5f56;
+}
+
+.yellow {
+    background: #ffbd2e;
+}
+
+.green {
+    background: #27c93f;
+}
+
+.header-title {
+    color: #8fa6b2;
+    font-size: 12px;
+}
+
+/* Terminal body */
+
+.terminal-body {
+    padding: 22px;
+    min-height: 480px;
+    max-height: 75vh;
+    overflow-y: auto;
+}
+
+.welcome {
+    color: #7f95a3;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.welcome .highlight {
+    color: #00ffaa;
+}
+
+/* Output */
+
+.output {
+    line-height: 1.8;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.command-line {
+    color: #00ffaa;
+    margin-top: 14px;
+}
+
+.command {
+    color: #ffffff;
+}
+
+.output-section {
+    margin: 12px 0 20px;
+    line-height: 1.8;
+}
+
+.green-text {
+    color: #00ffaa;
+}
+
+.blue-text {
+    color: #67c8ff;
+}
+
+.yellow-text {
+    color: #ffd166;
+}
+
+.muted {
+    color: #8195a2;
+}
+
+/* Input */
+
+.input-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.prompt {
+    color: #00ffaa;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+#commandInput {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    caret-color: #00ffaa;
+}
+
+/* Suggestions */
+
+.suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.suggestion {
+    background: #17232c;
+    border: 1px solid #2b414d;
+    color: #8fa6b2;
+    padding: 7px 11px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.suggestion:hover {
+    color: #00ffaa;
+    border-color: #00ffaa;
+}
+
+/* Scrollbar */
+
+.terminal-body::-webkit-scrollbar {
+    width: 5px;
+}
+
+.terminal-body::-webkit-scrollbar-thumb {
+    background: #263640;
+    border-radius: 10px;
+}
+
+/* Mobile */
+
+@media (max-width: 500px) {
+    body {
+        padding: 8px;
+        align-items: flex-start;
+    }
+
+    .terminal {
+        border-radius: 10px;
+    }
+
+    .terminal-body {
+        padding: 16px;
+        min-height: 80vh;
+        max-height: 90vh;
+    }
+
+    .output {
+        font-size: 13px;
+    }
+
+    .header-title {
+        font-size: 10px;
+    }
+
+    .prompt {
+        font-size: 12px;
+    }
+
+    #commandInput {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="terminal">
+
+    <div class="terminal-header">
+
+        <div class="dots">
+            <div class="dot red"></div>
+            <div class="dot yellow"></div>
+            <div class="dot green"></div>
+        </div>
+
+        <div class="header-title">
+            alketa@portfolio — terminal
+        </div>
+
+    </div>
+
+    <div class="terminal-body" id="terminalBody">
+
+        <div class="welcome">
+            <div class="highlight">
+                Welcome to Alketa Shala's Portfolio Terminal
+            </div>
+
+            <div>
+                Computer Science & Mathematics
+            </div>
+
+            <div>
+                Exploring Programming, AI & Machine Learning
+            </div>
+
+            <br>
+
+            Type <span class="highlight">help</span> to see available commands.
+        </div>
+
+        <div id="output" class="output"></div>
+
+        <form id="commandForm">
+
+            <div class="input-line">
+
+                <span class="prompt">
+                    alketa@portfolio:~$
+                </span>
+
+                <input
+                    type="text"
+                    id="commandInput"
+                    placeholder="type a command..."
+                    autocomplete="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                    autofocus
+                >
+
+            </div>
+
+        </form>
+
+        <div class="suggestions">
+
+            <button class="suggestion" data-command="help">
+                help
+            </button>
+
+            <button class="suggestion" data-command="about-me">
+                about-me
+            </button>
+
+            <button class="suggestion" data-command="projects">
+                projects
+            </button>
+
+            <button class="suggestion" data-command="skills">
+                skills
+            </button>
+
+            <button class="suggestion" data-command="ketamath">
+                ketamath
+            </button>
+
+            <button class="suggestion" data-command="courses">
+                courses
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* =========================
+   TERMINAL CONFIGURATION
+========================= */
+
+const terminalBody = document.getElementById("terminalBody");
+const output = document.getElementById("output");
+const commandInput = document.getElementById("commandInput");
+const commandForm = document.getElementById("commandForm");
+
+let commandHistory = [];
+let historyIndex = -1;
+
+
+/* =========================
+   OUTPUT FUNCTIONS
+========================= */
+
+function printCommand(command) {
+
+    const line = document.createElement("div");
+
+    line.className = "command-line";
+
+    line.innerHTML =
+        'alketa@portfolio:~$ <span class="command"></span>';
+
+    line.querySelector(".command").textContent = command;
+
+    output.appendChild(line);
+}
+
+
+function printOutput(content) {
+
+    const result = document.createElement("div");
+
+    result.className = "output-section";
+
+    result.innerHTML = content;
+
+    output.appendChild(result);
+
+    terminalBody.scrollTop = terminalBody.scrollHeight;
+}
+
+
+function clearTerminal() {
+
+    output.innerHTML = "";
+
+    terminalBody.scrollTop = terminalBody.scrollHeight;
+}
+
+
+/* =========================
+   COMMANDS
+========================= */
+
+const commands = {
+
+    help: function () {
+
+        return `
+        <div class="green-text">
+            Available Commands
+        </div>
+
+        <br>
+
+        <span class="blue-text">help</span>
+        <span class="muted"> — Show available commands</span>
+        <br>
+
+        <span class="blue-text">ls</span>
+        <span class="muted"> — Explore portfolio sections</span>
+        <br>
+
+        <span class="blue-text">about-me</span>
+        <span class="muted"> — Learn about me</span>
+        <br>
+
+        <span class="blue-text">projects</span>
+        <span class="muted"> — View my projects</span>
+        <br>
+
+        <span class="blue-text">skills</span>
+        <span class="muted"> — Explore my technical skills</span>
+        <br>
+
+        <span class="blue-text">ketamath</span>
+        <span class="muted"> — Discover my online math course</span>
+        <br>
+
+        <span class="blue-text">ketacode</span>
+        <span class="muted"> — Explore my coding initiative</span>
+        <br>
+
+        <span class="blue-text">courses</span>
+        <span class="muted"> — View my learning areas</span>
+        <br>
+
+        <span class="blue-text">clear</span>
+        <span class="muted"> — Clear the terminal</span>
+        `;
+    },
+
+
+    ls: function () {
+
+        return `
+        <div class="green-text">
+            Portfolio Directory
+        </div>
+
+        <br>
+
+        <span class="blue-text">about-me/</span>
+        <br>
+
+        <span class="blue-text">projects/</span>
+        <br>
+
+        <span class="blue-text">skills/</span>
+        <br>
+
+        <span class="blue-text">ketamath/</span>
+        <br>
+
+        <span class="blue-text">ketacode/</span>
+        <br>
+
+        <span class="blue-text">courses/</span>
+        <br>
+
+        <br>
+
+        <span class="muted">
+            Explore each section by typing its command.
+        </span>
+        `;
+    },
+
+
+    "about-me": function () {
+
+        return `
+        <div class="green-text">
+            About Me
+        </div>
+
+        <br>
+
+        Hello! I'm <span class="yellow-text">Alketa Shala</span>.
+
+        <br><br>
+
+        I am interested in Computer Science and Mathematics,
+        with a growing passion for programming,
+        Artificial Intelligence and Machine Learning.
+
+        <br><br>
+
+        I enjoy transforming ideas into practical projects
+        and continuously developing my technical skills.
+
+        <br><br>
+
+        <span class="muted">
+            My goal is to combine mathematics,
+            technology and creativity to build useful solutions.
+        </span>
+        `;
+    },
+
+
+    projects: function () {
+
+        return `
+        <div class="green-text">
+            My Projects
+        </div>
+
+        <br>
+
+        <span class="yellow-text">
+            01. Ketamath
+        </span>
+
+        <br>
+
+        An adaptive mathematics learning system
+        designed to identify students' learning levels
+        through assessment questions.
+
+        <br><br>
+
+        <span class="yellow-text">
+            02. AI Career Recommendation System
+        </span>
+
+        <br>
+
+        A Machine Learning project concept
+        focused on recommending career paths
+        based on skills and interests.
+
+        <br><br>
+
+        <span class="yellow-text">
+            03. Machine Learning & Data Analysis
+        </span>
+
+        <br>
+
+        Practical projects involving data preprocessing,
+        analysis and predictive models.
+
+        <br><br>
+
+        <span class="yellow-text">
+            04. Web Development
+        </span>
+
+        <br>
+
+        Website concepts and digital experiences
+        created using HTML, CSS and JavaScript.
+        `;
+    },
+
+
+    skills: function () {
+
+        return `
+        <div class="green-text">
+            Technical Skills
+        </div>
+
+        <br>
+
+        <span class="yellow-text">Programming</span>
+        <br>
+
+        Python
+        <br>
+
+        HTML
+        <br>
+
+        CSS
+        <br>
+
+        JavaScript
+        <br>
+
+        <br>
+
+        <span class="yellow-text">Data & AI</span>
+        <br>
+
+        Data Analysis
+        <br>
+
+        Data Preprocessing
+        <br>
+
+        Machine Learning Fundamentals
+        <br>
+
+        <br>
+
+        <span class="yellow-text">Tools & Technologies</span>
+        <br>
+
+        Git & GitHub
+        <br>
+
+        VS Code
+        <br>
+
+        Google Colab
+        <br>
+
+        <br>
+
+        <span class="muted">
+            Continuously learning and improving.
+        </span>
+        `;
+    },
+
+
+    ketamath: function () {
+
+        return `
+        <div class="green-text">
+            KETAMATH
+        </div>
+
+        <br>
+
+        <span class="yellow-text">
+            Online Mathematics Learning
+        </span>
+
+        <br><br>
+
+        Ketamath is my online mathematics course,
+        created to make learning mathematics
+        more accessible, engaging and understandable.
+
+        <br><br>
+
+        <span class="blue-text">
+            What Ketamath offers:
+        </span>
+
+        <br><br>
+
+        • Online mathematics lessons
+        <br>
+
+        • Learning opportunities for grades 1–12
+        <br>
+
+        • Mathematical exercises and practice
+        <br>
+
+        • Support for developing mathematical skills
+        <br>
+
+        • An adaptive learning approach
+
+        <br><br>
+
+        <span class="green-text">
+            Learn mathematics. Build confidence.
+        </span>
+        `;
+    },
+
+
+    ketacode: function () {
+
+        return `
+        <div class="green-text">
+            KETACODE
+        </div>
+
+        <br>
+
+        <span class="yellow-text">
+            Coding & Technology
+        </span>
+
+        <br><br>
+
+        KetaCode represents my interest in
+        programming education and technology.
+
+        <br><br>
+
+        The idea is to make coding more approachable
+        through practical examples,
+        creative projects and step-by-step learning.
+
+        <br><br>
+
+        <span class="blue-text">
+            HTML • CSS • JavaScript • Python
+        </span>
+
+        <br><br>
+
+        <span class="muted">
+            Learn to code. Create something meaningful.
+        </span>
+        `;
+    },
+
+
+    courses: function () {
+
+        return `
+        <div class="green-text">
+            Learning & Development
+        </div>
+
+        <br>
+
+        <span class="yellow-text">
+            Mathematics
+        </span>
+
+        <br>
+
+        Mathematical logic, problem solving
+        and analytical thinking.
+
+        <br><br>
+
+        <span class="yellow-text">
+            Machine Learning
+        </span>
+
+        <br>
+
+        Classification, regression,
+        preprocessing and model evaluation.
+
+        <br><br>
+
+        <span class="yellow-text">
+            Web Development
+        </span>
+
+        <br>
+
+        HTML, CSS, JavaScript
+        and responsive website design.
+
+        <br><br>
+
+        <span class="yellow-text">
+            Data Analysis
+        </span>
+
+        <br>
+
+        Python, Pandas, data visualization
+        and working with datasets.
+
+        <br><br>
+
+        <span class="muted">
+            Learning is a continuous process.
+        </span>
+        `;
+    }
+
+};
+
+
+/* =========================
+   COMMAND EXECUTION
+========================= */
+
+function runCommand(rawCommand) {
+
+    const command = rawCommand.trim().toLowerCase();
+
+    if (command === "") {
+        return;
+    }
+
+    printCommand(rawCommand);
+
+    commandHistory.push(rawCommand);
+    historyIndex = commandHistory.length;
+
+    if (command === "clear") {
+        clearTerminal();
+        return;
+    }
+
+    if (commands[command]) {
+
+        const result = commands[command]();
+
+        printOutput(result);
+
+    } else {
+
+        printOutput(`
+            <span class="yellow-text">
+                Command not found:
+            </span>
+
+            <span class="command"></span>
+
+            <br><br>
+
+            Type <span class="green-text">help</span>
+            to see available commands.
+        `);
+
+        const lastOutput = output.lastElementChild;
+
+        if (lastOutput) {
+            const commandSpan = lastOutput.querySelector(".command");
+
+            if (commandSpan) {
+                commandSpan.textContent = command;
+            }
+        }
+    }
+
+    terminalBody.scrollTop = terminalBody.scrollHeight;
+}
+
+
+/* =========================
+   FORM SUBMISSION
+========================= */
+
+commandForm.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    const command = commandInput.value;
+
+    runCommand(command);
+
+    commandInput.value = "";
+
+});
+
+
+/* =========================
+   COMMAND HISTORY
+========================= */
+
+commandInput.addEventListener("keydown", function (event) {
+
+    if (event.key === "ArrowUp") {
+
+        event.preventDefault();
+
+        if (historyIndex > 0) {
+
+            historyIndex--;
+
+            commandInput.value =
+                commandHistory[historyIndex];
+        }
+    }
+
+
+    if (event.key === "ArrowDown") {
+
+        event.preventDefault();
+
+        if (historyIndex < commandHistory.length - 1) {
+
+            historyIndex++;
+
+            commandInput.value =
+                commandHistory[historyIndex];
+
+        } else {
+
+            historyIndex = commandHistory.length;
+
+            commandInput.value = "";
+        }
+    }
+
+});
+
+
+/* =========================
+   QUICK COMMAND BUTTONS
+========================= */
+
+document.querySelectorAll(".suggestion").forEach(function (button) {
+
+    button.addEventListener("click", function () {
+
+        const command = button.dataset.command;
+
+        commandInput.value = command;
+
+        runCommand(command);
+
+        commandInput.value = "";
+
+        commandInput.focus();
+    });
+
+});
+
+
+/* =========================
+   MOBILE INPUT FOCUS
+========================= */
+
+document.addEventListener("click", function (event) {
+
+    if (
+        !event.target.closest("button") &&
+        !event.target.closest("input")
+    ) {
+        commandInput.focus();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
